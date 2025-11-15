@@ -39,3 +39,14 @@
 
 # debug information files
 *.dwo
+
+# Ignorar a pasta de build
+/build/
+
+# Ignorar arquivos compilados do C++
+*.o
+*.out
+*.exe
+
+# Ignorar arquivos de IDE (ex: Visual Studio Code)
+.vscode/
