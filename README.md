@@ -1,6 +1,6 @@
 # Fatal Kombat 1v1
 
-![Fatal Kombat Banner](docs/img/kombat.gif)
+![Fatal Kombat Banner](docs/img/fatalkombat1v1.png)
 
 ![Language](https://img.shields.io/badge/Language-C%2B%2B-blue.svg)
 ![Architecture](https://img.shields.io/badge/Architecture-OOP%20%7C%20SOLID-purple.svg)
