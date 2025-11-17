@@ -1,6 +1,5 @@
 #pragma once
 
-
 #include <string>
 
 class Player;
@@ -15,7 +14,7 @@ class Player;
  * classes concretas como 'FireElement'. Isso nos permite adicionar novos
  * elementos (ex: 'PoisonElement') sem NUNCA alterar o código da classe 'Game'.
  */
-class Element{
+class IElement{
 
     virtual ~Element() = default;
 
