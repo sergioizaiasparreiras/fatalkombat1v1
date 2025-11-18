@@ -50,3 +50,22 @@
 
 # Ignorar arquivos de IDE (ex: Visual Studio Code)
 .vscode/
+
+.vs/
+
+.build/
+
+# Ignorar as pastas de build que o CMake cria (evita loops)
+build/
+Debug/
+Release/
+
+# Ignorar o executável (será criado dentro do container)
+*.exe
+*.obj
+*.out
+
+# Ignorar pastas de IDE e do git
+.git/
+.vscode/
+.vs/
