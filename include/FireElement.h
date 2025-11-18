@@ -1,15 +1,13 @@
 #pragma once 
 
-#include "Element.h"
+#include "IElement.h"
 
 /**
  * @class FireElement
  * @brief Implementação concreta da interface Element para o "Fire".
- * 
  */
-
- class FireElement : public Element{
-    
+class FireElement : public IElement {
+public:
     //-------- implementacao dos metodos de atributos base ----------
     std::string getName() const override;
     int getBaseHealth() const override;
@@ -25,7 +23,5 @@
 
     //-------- implementacao da logica do jogo ------------
     void applyPassive(Player& self) override;
-    int chooseAction(Player& self, Player& target);
-
-
- };
+    int chooseAction(Player& self, Player& target) override;
+};
