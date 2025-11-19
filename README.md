@@ -48,36 +48,78 @@ O projeto é dividido em múltiplos arquivos (`.h` e `.cpp`), organizados em pas
 
 ### 1. Pré-requisitos
 
-Você precisa de um compilador C++ moderno (g++, MSVC, Clang) que suporte C++17 ou superior.
+- Docker Desktop (Windows/macOS/Linux) — obrigatório para o fluxo recomendado via Docker.
 
-### 2. Compilação (Recomendado: CMake ou Makefile)
+Observação: Se preferir compilar e executar localmente sem Docker, será necessário um compilador C++ (g++, Clang ou MSVC) e CMake; esses são opcionais somente para desenvolvedores que queiram trabalhar no código localmente.
 
-Para um projeto com múltiplos arquivos, é altamente recomendado usar um sistema de build.
+### 2. Compilação (Recomendado: CMake / Makefile) ⚙️
 
-**Usando g++ (Exemplo Simples):**
+Use CMake para builds confiáveis; o comando abaixo funciona em Linux/macOS/Windows (com CMake instalado).
 
-Se você preferir compilar manualmente, pode usar um comando como este na raiz do projeto:
+- CMake (recomendado)
 
 ```sh
-# Compila todos os arquivos .cpp da pasta 'src'
-# Adiciona a pasta 'include' ao caminho de busca dos headers
-# Gera o executável 'fatalkombat'
+# Criar build
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+# Construir o executável
+cmake --build build --config Release
+```
+
+- g++ (rápido, sem CMake)
+
+```sh
+# Compila todos os .cpp da pasta src
 g++ src/*.cpp -Iinclude -o fatalkombat -std=c++17
-
 ```
 
-### 3. Execução
+Observações rápidas:
+- Prefira CMake para builds consistentes em diferentes máquinas.
+- No Windows com MSVC, use o gerador do CMake do Visual Studio.
 
-Após a compilação, execute o arquivo gerado:
+---
 
-```bash
-# No Linux / macOS
-./fatalkombat
+#### Executando com Docker (modo recomendado)
 
-# No Windows
-.\fatalkombat.exe
+O `Dockerfile` do repositório compila o jogo dentro de um container e entrega uma imagem mínima pronta para execução.
 
+1) Pré-requisitos
+- Docker Desktop instalado (Windows/macOS/Linux).
+
+2) Clonar o repositório
+
+```sh
+git clone https://github.com/sergioizaiasparreiras/fatalkombat1v1.git
+cd fatalkombat1v1
 ```
+
+3) Build da imagem Docker
+
+```sh
+docker build -t fatalkombat1v1 .
+```
+
+4) Rodar o jogo interativamente
+
+```sh
+# Linux/macOS
+docker run -it --rm fatalkombat1v1
+
+# PowerShell/Windows
+docker run -it --rm fatalkombat1v1
+```
+
+5) Opcional: persistir o arquivo `Balance.txt` em host
+
+```sh
+# Linux/macOS
+docker run -it --rm -v "$(pwd)/data:/app":rw fatalkombat1v1
+
+# PowerShell/Windows
+docker run -it --rm -v "${PWD}/data:/app":rw fatalkombat1v1
+```
+
+O container lê/escreve `Balance.txt` em `/app`, por isso o volume acima mapeia para `./data` do host.
+
 ---
 
 ## 🎮 Como Jogar
